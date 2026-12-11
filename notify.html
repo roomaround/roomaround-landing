@@ -19,9 +19,13 @@
   <section class="hero hero-notify">
     <p>방탈출의 새로운 기준</p>
     <img src="img/roomaround.svg" alt="roomaround" class="hero-logo">
-    <form class="notify-form" id="notify" onsubmit="return false">
+    <form class="notify-form" id="notify">
       <label for="email" class="notify-label">출시 알림을 받을 이메일을 입력해주세요</label>
       <input id="email" name="email" type="email" required placeholder="ex. example@bang.com">
+      <div class="notify-agree">
+        <label><input name="agree" type="checkbox" required>개인정보 수집 및 이용 동의 (필수)</label>
+        <button type="button">보기</button>
+      </div>
       <p class="notify-note">이메일은 알림 전송 외에 활용되지 않아요</p>
     </form>
     <button class="btn-notify btn-lg" type="submit" form="notify">알림 받기<img src="img/arrow-b.svg" alt="" width="32" height="32"></button>
@@ -32,11 +36,33 @@
     </div>
   </section>
 
+  <dialog class="popup" id="popup">
+    <p></p>
+    <a class="btn-popup" href="index.html">확인</a>
+  </dialog>
+
+  <dialog class="popup consent" id="consent">
+    <h2>개인정보 수집 및 이용 동의 (필수)</h2>
+    <p>방방곳곳은 서비스 출시 소식을 안내하기 위해 다음과 같이 개인정보를 수집하고 이용합니다.</p>
+    <h3>1. 개인정보 수집 및 이용 목적</h3>
+    <p>방방곳곳 서비스 출시 알림 발송 및 중복 신청 방지를 위해 개인정보를 수집하고 이용합니다.</p>
+    <h3>2. 수집하는 개인정보 항목</h3>
+    <p>이메일 주소, 신청 일시 및 개인정보 수집·이용 동의 여부를 수집합니다.</p>
+    <h3>3. 개인정보 보유 및 이용 기간</h3>
+    <p>수집된 개인정보는 서비스 출시 알림 발송이 완료될 때까지 보관하며, 최대 보관 기간은 신청일로부터 1년입니다. 이용 목적이 달성되거나 보관 기간이 만료되면 지체 없이 파기합니다.</p>
+    <h3>4. 동의 거부 권리 및 불이익</h3>
+    <p>이용자는 개인정보 수집 및 이용에 대한 동의를 거부할 권리가 있습니다. 다만, 동의하지 않으실 경우 서비스 출시 알림을 신청하실 수 없습니다.</p>
+    <h3>5. 동의 철회 및 개인정보 삭제</h3>
+    <p>이용자는 언제든지 아래 문의처를 통해 개인정보 수집 및 이용에 대한 동의를 철회하거나 개인정보 삭제를 요청하실 수 있습니다.<br>문의처: roomaround.kr@gmail.com</p>
+    <p>방방곳곳은 수집한 개인정보를 위에 명시된 목적 이외의 용도로 사용하지 않습니다.</p>
+    <form method="dialog"><button class="btn-popup">확인</button></form>
+  </dialog>
+
   <footer class="footer">
     <div class="f-left">
       <img src="img/roomaround.svg" alt="roomaround" height="35">
       <p>Copyright © 2026 방방곳곳. All rights reserved.</p>
-      <p>문의 02-123-4567</p>
+      <p>문의 roomaround.kr@gmail.com</p>
     </div>
     <nav class="f-links">
       <a>회사소개</a>

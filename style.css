@@ -9,7 +9,7 @@
   --fw-regular: 400;
   --fw-bold: 700;
   --color-main: #5C00C9;
-  --side: 14rem;
+  --side: min(14rem, 12vw);
 }
 
 /* base */
@@ -18,13 +18,7 @@ body { margin: 0; font-family: "Pretendard", system-ui, sans-serif; font-weight:
 h1, h2, h3 { font-weight: var(--fw-bold); }
 img { max-width: 100%; height: auto; }
 section { padding: clamp(2rem, 8vw, 6rem) 1rem; }
-.wrap { max-width: 1100px; margin: 0 auto; }
 h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.2; margin: 0 0 1rem; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-
-/* components */
-.btn { display: inline-block; padding: .8rem 1.6rem; background: var(--color-main); color: #fff; border: 0; border-radius: 8px; font: inherit; font-weight: var(--fw-bold); text-decoration: none; cursor: pointer; }
-.card { padding: 1.5rem; border: 1px solid #e5e5e5; border-radius: 12px; }
 
 .header { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 var(--side); }
 .logo { display: flex; align-items: center; gap: .5rem; }
@@ -32,6 +26,7 @@ h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.2; margin: 0 0 1rem; }
 .logo img:first-child { height: 40px; }
 .btn-notify { display: inline-flex; align-items: center; gap: 10px; padding: .4rem 1.2rem; background: #fff; color: var(--color-main); border-radius: 99px; font-size: 15px; font-weight: var(--fw-bold); text-decoration: none; letter-spacing: -0.3px; }
 button.btn-notify { border: 0; cursor: pointer; font-family: inherit; }
+button.btn-notify:disabled { opacity: .5; cursor: not-allowed; }
 
 /* sections */
 .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - 64px); padding: 0 1rem 8vh; text-align: center; color: #fff; }
@@ -40,6 +35,7 @@ button.btn-notify { border: 0; cursor: pointer; font-family: inherit; }
 .hero h1 { font-size: 55px; margin: 0 0 30px; }
 .star1, .star2, .character1 { width: auto; }
 .star1 { position: absolute; right: 0; top: 8%; height: 460px; }
+.star1, .hero-deco { pointer-events: none; } /* 장식이 폼 클릭을 가로채지 않게 */
 .hero-deco { position: absolute; left: 0; bottom: 0; display: flex; align-items: flex-end; gap: 16px; }
 .star2 { height: 110px; margin-bottom: 30px; }
 .character1 { height: 340px; }
@@ -95,6 +91,10 @@ button.btn-notify { border: 0; cursor: pointer; font-family: inherit; }
 .notify-label, .notify-note { white-space: nowrap; }
 .notify-label { letter-spacing: -1px; font-size: 17px; font-weight: var(--fw-bold); }
 .notify-form input { height: 44px; margin: 12px 0 8px; padding: 0 1px; border: 0; border-radius: 8px; background: #fff; font: inherit; font-size: 18px; text-align: center; }
+.notify-agree { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 14px; letter-spacing: -1px; white-space: nowrap; }
+.notify-agree label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.notify-form .notify-agree input { width: 16px; height: 16px; margin: 0; padding: 0; accent-color: var(--color-main); }
+.notify-agree button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; cursor: pointer; }
 .notify-form input::placeholder { color: #767676; }
 .notify-form .notify-note { margin: 0; letter-spacing: -1px; font-size: 14px; }
 .hero-notify .btn-lg { justify-content: center; width: 180px; max-width: 100%; margin-top: 30px; }
@@ -103,12 +103,12 @@ button.btn-notify { border: 0; cursor: pointer; font-family: inherit; }
 .btn-lg { height: 53px; width: auto; color: #000; font-size: 20px; }
 /* 모바일 1열 → 넓은 화면에서 자동 다열 */
 .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.footer { display: flex; letter-spacing: 0; align-items: flex-start; justify-content: space-between; gap: 40px; padding: 100px var(--side); background: #000; color: #fff; font-weight: 500; }
+.footer { display: flex; letter-spacing: 0; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 24px 40px; padding: 100px var(--side); background: #000; color: #fff; font-weight: 500; }
 .f-left img { height: 35px; width: auto; margin-top: 20px; }
 .f-left p { margin: 2px 0 0; text-align: left; white-space: nowrap; font-size: 12px; }
 .f-left p:first-of-type { letter-spacing: .01em; font-size: 15px; }
-.f-links { display: flex; translate: -30px; font-size: 12px; flex: none; margin-top: 20px; gap: 38px; white-space: nowrap; font-weight: var(--fw-bold); }
-.f-links a, .f-insta { color: #fff; text-decoration: none; }
+.f-links { display: flex; translate: -30px; font-size: 12px; flex-wrap: wrap; margin-top: 20px; gap: 38px; font-weight: var(--fw-bold); }
+.f-links a, .f-insta { white-space: nowrap; color: #fff; text-decoration: none; }
 .f-insta { display: flex; font-size: 14px; flex: none; margin-left: auto; flex-direction: column; align-items: center; gap: 8px; }
 .f-insta img { width: 75px; height: auto; }
 .m-only { display: none; }
@@ -192,6 +192,9 @@ button.btn-notify { border: 0; cursor: pointer; font-family: inherit; }
 .doc a { color: var(--color-main); }
 
 /* 모바일 */
+/* 푸터 링크가 아랫줄로 내려가는 폭에서는 -30px 이동을 풀어 왼쪽 끝을 맞춤 */
+@media (max-width: 1080px) { .f-links { translate: none; } }
+
 @media (max-width: 768px) {
   :root { --side: 1rem; }
   .pc-only { display: none; }
@@ -276,3 +279,14 @@ button.btn-notify { border: 0; cursor: pointer; font-family: inherit; }
   .doc h1 { font-size: 26px; }
   .doc h2 { margin-top: 36px; font-size: 18px; }
 }
+
+/* 알림 신청 결과 팝업 */
+.popup { padding: 28px 32px 20px; border: 0; border-radius: 16px; text-align: center; }
+.popup::backdrop { background: rgba(0, 0, 0, .5); }
+.popup p { margin: 0 0 20px; font-size: 17px; font-weight: var(--fw-bold); letter-spacing: -1px; }
+.btn-popup { display: inline-flex; align-items: center; height: 40px; padding: 0 2rem; border: 0; border-radius: 99px; background: var(--color-main); color: #fff; font: inherit; font-size: 15px; font-weight: var(--fw-bold); cursor: pointer; }
+.consent { width: min(420px, 90vw); max-height: 80vh; text-align: left; letter-spacing: -.5px; }
+.consent h2 { margin: 0 0 12px; font-size: 18px; }
+.consent h3 { margin: 16px 0 4px; font-size: 15px; }
+.consent p { margin: 0; font-size: 14px; font-weight: var(--fw-regular); }
+.consent form { margin-top: 20px; text-align: center; }
