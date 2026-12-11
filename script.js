@@ -68,7 +68,9 @@ form?.addEventListener("submit", async (e) => {
       method: "POST",
       body: new URLSearchParams(new FormData(form)),
     });
-    const { status } = await res.json().catch(() => ({})); // 스크립트가 JSON을 안 주면 성공으로 간주
+    // HTTP 오류, JSON 아님(스크립트 오류 페이지), status가 error면 모두 실패 처리 → catch
+    const { status } = await res.json();
+    if (!res.ok || status === "error") throw new Error(status);
     showPopup(status === "duplicate" ? "이미 알림을 신청한 이메일이에요." : "알림 신청이 완료되었어요!", true);
     form.reset();
   } catch {
