@@ -14,7 +14,7 @@
       <img src="img/favicon.svg" alt="" height="40">
       <img src="img/roomaround.svg" alt="roomaround" height="23">
     </a>
-    <a class="btn-notify" href="notify.html">서비스 출시 알림 받기<img src="img/arrow-m.svg" alt="" width="27" height="27"></a>
+    <a class="btn-notify" href="notify.html"><span><span class="pc-only">서비스 </span>출시 알림 받기</span><img src="img/arrow-m.svg" alt="" width="27" height="27"></a>
   </header>
 
   <section class="hero">
@@ -107,7 +107,7 @@
     <div class="f-left">
       <img src="img/roomaround.svg" alt="roomaround" height="35">
       <p>Copyright © 2026 방방곳곳. All rights reserved.</p>
-      <p>문의 02-123-4567</p>
+      <p class="pc-only">문의 roomaround@gmail.com</p>
     </div>
     <nav class="f-links">
       <a>회사소개</a>
@@ -116,7 +116,8 @@
       <a>쿠키 설정</a>
       <a>이메일수집거부</a>
     </nav>
-    <a class="f-insta" href="#"><img src="img/instagram.png" alt="" width="82" height="82"><span>Instagram</span></a>
+    <p class="m-only f-tel">문의 roomaround@gmail.com</p>
+    <a class="f-insta" href="#"><picture><source media="(max-width: 768px)" srcset="img/instagram-m.svg"><img src="img/instagram.png" alt="" width="82" height="82"></picture><span class="pc-only">Instagram</span></a>
   </footer>
 </body>
 </html>

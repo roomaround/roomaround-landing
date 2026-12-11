@@ -109,6 +109,7 @@ h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.2; margin: 0 0 1rem; }
 .f-links a, .f-insta { color: #fff; text-decoration: none; }
 .f-insta { display: flex; font-size: 14px; flex: none; margin-left: auto; flex-direction: column; align-items: center; gap: 8px; }
 .f-insta img { width: 75px; height: auto; }
+.m-only { display: none; }
 
 /* 약관 등 문서 페이지 */
 .doc-page { background-image: url("img/background.svg"), url("img/background.png"); background-position: center; background-size: cover; background-attachment: fixed; }
@@ -128,3 +129,89 @@ h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.2; margin: 0 0 1rem; }
 .doc th, .doc td { padding: 10px 12px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
 .doc th { background: #f5f5f5; white-space: nowrap; }
 .doc a { color: var(--color-main); }
+
+/* 모바일 */
+@media (max-width: 768px) {
+  :root { --side: 1rem; }
+  .pc-only { display: none; }
+  .header { height: 56px; }
+  .logo img:first-child { height: 32px; }
+  .logo img:last-child { height: 18px; }
+  .btn-notify { gap: 6px; height: 36px; padding: 0 .8rem; font-size: 13px; }
+  .btn-notify img { width: 20px; height: 20px; }
+  .btn-lg { height: 48px; font-size: 17px; }
+  .btn-lg img { width: 26px; height: 26px; }
+
+  .hero { min-height: calc(100vh - 56px); }
+  .hero h1 { font-size: 36px; margin-bottom: 20px; }
+  .hero p { font-size: 15px; }
+  .hero:not(.hero-notify) p { margin-top: 116px; font-size: 24px; }
+  .hero-logo { height: 40px; margin-bottom: 24px; }
+  .star1 { top: 2%; height: 180px; }
+  .hero h1 { position: relative; z-index: 1; }
+  .hero:not(.hero-notify) h1 { top: 30px; }
+  .hero:not(.hero-notify) { padding: 6vh 1rem 0; }
+  .hero .star1 { right: -33px; top: 10%; height: 242px; }
+  .star2 { height: 130px; margin-bottom: 16px; }
+  .hero:not(.hero-notify) .btn-lg { height: 68px; padding: .4rem 2rem; font-size: 23px; }
+  .hero:not(.hero-notify) .btn-lg img { width: 36px; height: 36px; }
+  .character1 { display: none; }
+  .hero-deco { position: static; align-self: flex-start; margin: -40px 0 0 calc(-1rem - 10px); }
+  .hero:not(.hero-notify) p, .hero:not(.hero-notify) .hero-logo { align-self: center; margin-inline: auto; text-align: center; }
+  .hero > :not(.star1) { position: relative; z-index: 1; }
+  .hero-notify { padding-bottom: 3vh; padding-top: calc(19vh - 46px); /* roomaround 로고가 메인 제목 높이에 오도록 */ }
+  .hero-notify > p { font-size: 24px; }
+  .hero-notify .hero-logo { height: 40px; margin-bottom: 40px; }
+  .notify-form { width: 100%; max-width: 300px; text-align: left; }
+  .notify-label { margin-top: 70px; font-size: 15px; }
+  .notify-form .notify-note { margin-top: 12px; font-size: 14px; color: rgba(255, 255, 255, .7); }
+  .notify-form input { height: 40px; font-size: 15px; }
+  .hero-notify .star2 { height: 120px; }
+  .hero-notify .hero-deco { margin-top: -90px; }
+  .hero-notify .btn-lg { width: 200px; height: 68px; margin-top: 100px; padding: .4rem 1.5rem; font-size: 23px; }
+  .hero-notify .btn-lg img { width: 36px; height: 36px; }
+
+  .section2 h2, .section3 h2, .section6 h2 { margin-top: 32px; font-size: 30px; }
+  .section3 h2 { margin: 90px 0 100px; }
+  .section2 h2 { margin-top: 180px; font-size: 36px; }
+  .section2 { overflow-x: clip; }
+  .footprint { left: 70%; right: auto; top: -204px; height: 90px; margin: 0; }
+  .box { width: min(300px, 100%); }
+  .s3-title { font-size: 30px; }
+  .s3-desc { font-size: 15px; }
+  .section3 .s3-desc { font-size: 19px; }
+  .star3, .star4 { display: none; }
+  .party { height: 320px; margin-top: 24px; }
+  .section3 { padding-bottom: 4rem; }
+  .section4 { min-height: 0; padding-top: 4rem; padding-bottom: 0; }
+  .section4 .s3-desc { font-size: 17px; }
+  .s4-imgs { display: grid; justify-content: center; align-items: end; zoom: .42; margin-top: 60px; }
+  .s4-imgs .schedule { grid-area: 1 / 1; }
+  .s4-imgs .spread { grid-area: 1 / 2; }
+  .s4-imgs .schedule-e { grid-area: 1 / 3; }
+  .s4-imgs .character2 { grid-area: 2 / 1; justify-self: start; z-index: 2; height: 270px; --x: 60px; --y: -125px; }
+  .section5 { min-height: 0; padding-top: 3.5rem; padding-bottom: 4rem; }
+  .section5 .divider { top: 0; }
+  .section5 .s3-desc { font-size: 17px; }
+  .record-row { width: 110%; }
+  .record { width: 110%; height: auto; }
+  .section6 { padding-bottom: 8rem; }
+  .section6 h2 { margin-top: 100px; font-size: 34px; }
+  .section6 .s3-desc { font-size: 19px; }
+  .section6 .btn-lg { height: 68px; padding: .4rem 2rem; font-size: 23px; }
+  .section6 .btn-lg img { width: 36px; height: 36px; }
+
+  .footer { flex-direction: column; gap: 24px; padding: 48px 2rem; }
+  .f-left img { height: 24px; }
+  .f-left p { white-space: normal; font-size: 11px; }
+  .f-left p:first-of-type { font-size: 13px; }
+  .f-links { flex-direction: column; translate: none; margin: 12px 0; gap: 10px; font-size: 11px; }
+  .m-only { display: block; }
+  .f-tel { margin: 0; font-size: 11px; }
+  .f-insta { flex-direction: row; margin-left: 0; font-size: 12px; }
+  .f-insta img { width: 20px; }
+
+  .doc { margin: 16px; padding: 32px 20px; }
+  .doc h1 { font-size: 26px; }
+  .doc h2 { margin-top: 36px; font-size: 18px; }
+}
