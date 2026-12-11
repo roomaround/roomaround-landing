@@ -1,20 +1,16 @@
 <!DOCTYPE html>
 <html lang="ko">
+<!-- 서비스 이용약관 (문서 페이지). 본문 스타일은 style.css의 '약관 등 문서 페이지' 구간 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>방방곳곳 서비스 이용약관</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link rel="stylesheet" href="style.css">
+  <script src="layout.js"></script>
 </head>
 <body class="doc-page">
-  <header class="header">
-    <a class="logo" href="index.html">
-      <img src="img/favicon.svg" alt="" height="40">
-      <img src="img/roomaround.svg" alt="roomaround" height="23">
-    </a>
-    <a class="btn-notify" href="index.html"><span><span class="pc-only">서비스 </span>출시 알림 받기</span><img src="img/arrow-m.svg" alt="" width="27" height="27"></a>
-  </header>
+  <site-header></site-header>
 
   <main class="doc">
     <h1>방방곳곳 서비스 이용약관</h1>
@@ -73,20 +69,6 @@
     <p>본 약관은 2026년 12월 14일부터 적용됩니다.</p>
   </main>
 
-  <footer class="footer">
-    <div class="f-left">
-      <img src="img/roomaround.svg" alt="roomaround" height="35">
-      <p>Copyright © 2026 방방곳곳. All rights reserved.</p>
-      <p>문의 02-123-4567</p>
-    </div>
-    <nav class="f-links">
-      <a>회사소개</a>
-      <a href="terms.html">이용약관</a>
-      <a href="privacy.html">개인정보 처리방침</a>
-      <a>쿠키 설정</a>
-      <a>이메일수집거부</a>
-    </nav>
-    <a class="f-insta" href="#"><img src="img/instagram.png" alt="" width="82" height="82"><span>Instagram</span></a>
-  </footer>
+  <site-footer></site-footer>
 </body>
 </html>

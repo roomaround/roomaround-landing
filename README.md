@@ -10,12 +10,13 @@
 | `notify.html` | 출시 알림 이메일 신청 (개인정보 동의 팝업 포함) |
 | `terms.html`, `privacy.html` | 이용약관, 개인정보 처리방침 |
 | `style.css` | 전체 스타일 (모바일은 파일 하단 미디어 쿼리) |
+| `layout.js` | 모든 페이지 공통 헤더·푸터 (`<site-header>`, `<site-footer>`) |
 | `script.js` | 히어로 캐릭터 겹침 처리, 스크롤 등장 애니메이션, 알림 신청 폼 |
 | `img/`, `fonts/` | 이미지(SVG 위주), Pretendard 폰트 |
 
 ## 실행
 
-정적 파일이라 아무 서버로 열면 됩니다. 로고 링크가 `/`라서 파일을 직접 열기보다 서버를 권장합니다.
+정적 파일이라 HTML을 바로 열거나 아무 서버로 열면 됩니다.
 
 ```bash
 npx serve .
@@ -33,4 +34,4 @@ Apps Script 쪽 코드는 이 저장소에 없습니다. 응답 형식을 바꾸
 
 ## 수정 시 주의
 
-- 헤더와 푸터는 각 HTML에 복사되어 있어 문구(문의처 등)를 바꿀 때 모든 페이지를 확인해야 합니다.
+- 헤더와 푸터 문구(문의처 등)는 `layout.js` 한 곳에서만 고칩니다. 새 페이지에는 `<head>`에 `<script src="layout.js"></script>`를 넣고 `<site-header>`, `<site-footer>` 태그를 씁니다.

@@ -1,3 +1,5 @@
+/* 전체 페이지 공통 스타일 (index / notify / privacy / terms 모두 사용).
+   구성: base → sections → 애니메이션 → 문서 페이지 → 모바일 → 팝업. 색상·여백은 :root 변수로 관리 */
 @font-face {
   font-family: "Pretendard";
   src: url("fonts/PretendardVariable.woff2") format("woff2-variations");
@@ -290,3 +292,6 @@ button.btn-notify:disabled { opacity: .5; cursor: not-allowed; }
 .consent h3 { margin: 16px 0 4px; font-size: 15px; }
 .consent p { margin: 0; font-size: 14px; font-weight: var(--fw-regular); }
 .consent form { margin-top: 20px; text-align: center; }
+
+/* layout.js 커스텀 엘리먼트: 감싸는 박스 없이 안의 header/footer만 배치되게 */
+site-header, site-footer { display: contents; }

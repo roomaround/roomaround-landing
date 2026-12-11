@@ -1,3 +1,5 @@
+// 인터랙션 스크립트 (index.html, notify.html에서 로드).
+// 1) 히어로 character1 겹침 시 숨김  2) 스크롤 등장 애니메이션  3) 알림 이메일 신청 폼 전송(Google Apps Script)
 // character1이 hero 안의 다른 요소와 겹치면 숨김
 const c = document.querySelector(".character1");
 const hit = (a, b) => b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;

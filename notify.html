@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
+<!-- 출시 알림 신청 페이지. 이메일 폼 전송 로직은 script.js, 결과는 하단 <dialog> 팝업으로 표시 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,14 +8,10 @@
   <meta name="description" content="방방곳곳 소개">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link rel="stylesheet" href="style.css">
+  <script src="layout.js"></script>
 </head>
 <body>
-  <header class="header">
-    <a class="logo" href="/">
-      <img src="img/favicon.svg" alt="" height="40">
-      <img src="img/roomaround.svg" alt="roomaround" height="23">
-    </a>
-  </header>
+  <site-header></site-header>
 
   <section class="hero hero-notify">
     <p>방탈출의 새로운 기준</p>
@@ -58,21 +55,7 @@
     <form method="dialog"><button class="btn-popup">확인</button></form>
   </dialog>
 
-  <footer class="footer">
-    <div class="f-left">
-      <img src="img/roomaround.svg" alt="roomaround" height="35">
-      <p>Copyright © 2026 방방곳곳. All rights reserved.</p>
-      <p>문의 roomaround.kr@gmail.com</p>
-    </div>
-    <nav class="f-links">
-      <a>회사소개</a>
-      <a href="terms.html">이용약관</a>
-      <a href="privacy.html">개인정보 처리방침</a>
-      <a>쿠키 설정</a>
-      <a>이메일수집거부</a>
-    </nav>
-    <a class="f-insta" href="#"><img src="img/instagram.png" alt="" width="82" height="82"><span>Instagram</span></a>
-  </footer>
+  <site-footer></site-footer>
   <script src="script.js"></script>
 </body>
 </html>
