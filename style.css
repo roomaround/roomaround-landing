@@ -136,14 +136,24 @@ button.btn-notify { border: 0; cursor: pointer; font-family: inherit; }
 }
 @keyframes sway { 50% { rotate: 6deg; } }
 @keyframes twinkle { 50% { scale: 1.06; rotate: 5deg; } }
-.star1 { animation: sway 6s ease-in-out infinite; }
+.star1, .star3, .star4 { animation: sway 6s ease-in-out infinite; } /* star3/4는 등장 없이 흔들림만. transform을 위치에 쓰므로 rotate 속성으로 충돌 회피 */
 .star2 { animation: twinkle 3s ease-in-out infinite; }
 /* 히어로 진입: 제목 → 부제 → 로고 → 버튼 순서. backwards라 끝나면 호버 translate를 방해하지 않음 */
 @keyframes rise { from { opacity: 0; translate: 0 24px; } }
-.hero > :is(h1, p, .hero-logo, .btn-lg) { animation: rise 1s cubic-bezier(.2, .7, .3, 1) backwards; }
+.hero > :is(h1, p, .hero-logo, .notify-form, .btn-lg) { animation: rise 1s cubic-bezier(.2, .7, .3, 1) backwards; }
 .hero > p { animation-delay: .3s; }
 .hero > .hero-logo { animation-delay: .55s; }
+.hero > .notify-form { animation-delay: .8s; }
 .hero > .btn-lg { animation-delay: .8s; }
+/* 알림 신청 페이지는 더 빠르게 */
+.hero-notify > :is(p, .hero-logo, .notify-form, .btn-lg) { animation-duration: .8s; }
+.hero-notify > p { animation-delay: .2s; }
+.hero-notify > .hero-logo { animation-delay: .4s; }
+.hero-notify > .notify-form { animation-delay: .6s; }
+.hero-notify > .btn-lg { animation-delay: .8s; }
+/* 이메일 입력: 포커스되면 테두리가 번지듯 */
+.notify-form input { transition: box-shadow .25s; }
+.notify-form input:focus { outline: 0; box-shadow: 0 0 0 4px rgba(255, 255, 255, .45); }
 /* 구분선 화살표: 위에서 아래로 흐르듯 */
 @keyframes nudge { 0%, 100% { translate: 0 -2px; opacity: .35; } 50% { translate: 0 2px; opacity: 1; } }
 .divider-dot img { animation: nudge 1.2s ease-in-out infinite; }
@@ -159,7 +169,7 @@ button.btn-notify { border: 0; cursor: pointer; font-family: inherit; }
 .footprint { --from: scale(1.5) rotate(-12deg); --t: 1.2s; }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal, .js .reveal:not(.in) { opacity: 1; transform: none; transition: none; }
-  .star1, .star2, .hero > *, .divider-dot img, .js .spread:not(.reveal)::after { animation: none; }
+  .star1, .star2, .star3, .star4, .hero > *, .divider-dot img, .js .spread:not(.reveal)::after { animation: none; }
 }
 
 /* 약관 등 문서 페이지 */
