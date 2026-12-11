@@ -9,7 +9,7 @@
   --fw-regular: 400;
   --fw-bold: 700;
   --color-main: #5C00C9;
-  --side: 14rem;
+  --side: min(14rem, 12vw);
 }
 
 /* base */
@@ -103,12 +103,12 @@ button.btn-notify:disabled { opacity: .5; cursor: not-allowed; }
 .btn-lg { height: 53px; width: auto; color: #000; font-size: 20px; }
 /* 모바일 1열 → 넓은 화면에서 자동 다열 */
 .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.footer { display: flex; letter-spacing: 0; align-items: flex-start; justify-content: space-between; gap: 40px; padding: 100px var(--side); background: #000; color: #fff; font-weight: 500; }
+.footer { display: flex; letter-spacing: 0; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 24px 40px; padding: 100px var(--side); background: #000; color: #fff; font-weight: 500; }
 .f-left img { height: 35px; width: auto; margin-top: 20px; }
 .f-left p { margin: 2px 0 0; text-align: left; white-space: nowrap; font-size: 12px; }
 .f-left p:first-of-type { letter-spacing: .01em; font-size: 15px; }
-.f-links { display: flex; translate: -30px; font-size: 12px; flex: none; margin-top: 20px; gap: 38px; white-space: nowrap; font-weight: var(--fw-bold); }
-.f-links a, .f-insta { color: #fff; text-decoration: none; }
+.f-links { display: flex; translate: -30px; font-size: 12px; flex-wrap: wrap; margin-top: 20px; gap: 38px; font-weight: var(--fw-bold); }
+.f-links a, .f-insta { white-space: nowrap; color: #fff; text-decoration: none; }
 .f-insta { display: flex; font-size: 14px; flex: none; margin-left: auto; flex-direction: column; align-items: center; gap: 8px; }
 .f-insta img { width: 75px; height: auto; }
 .m-only { display: none; }
@@ -192,6 +192,9 @@ button.btn-notify:disabled { opacity: .5; cursor: not-allowed; }
 .doc a { color: var(--color-main); }
 
 /* 모바일 */
+/* 푸터 링크가 아랫줄로 내려가는 폭에서는 -30px 이동을 풀어 왼쪽 끝을 맞춤 */
+@media (max-width: 1080px) { .f-links { translate: none; } }
+
 @media (max-width: 768px) {
   :root { --side: 1rem; }
   .pc-only { display: none; }
