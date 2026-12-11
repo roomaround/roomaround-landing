@@ -43,3 +43,42 @@ document.querySelectorAll(`${boxItems}, .footprint`).forEach((el) => el.classLis
 document.querySelectorAll(
   ".section2 h2, .box, .section3 h2, .s3-title, .s3-desc, .party, .s4-imgs, .record-row, .spread, .schedule-e, .character2, .section6 h2, .section6 .btn-lg"
 ).forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+
+// 출시 알림 이메일 → Google Apps Script
+const form = document.getElementById("notify");
+const popup = document.getElementById("popup");
+// 성공: 확인 버튼(메인으로 이동) / 실패: 버튼 없이 2초 뒤 자동으로 닫힘
+const showPopup = (msg, ok) => {
+  popup.querySelector("p").textContent = msg;
+  popup.querySelector("a").style.display = ok ? "" : "none";
+  popup.showModal();
+  if (!ok) setTimeout(() => popup.close(), 2000);
+};
+// 동의 체크 전에는 알림 받기 버튼 비활성 (새로고침 시 브라우저가 체크를 복원하므로 바로 한 번 동기화)
+const btn = document.querySelector('button[form="notify"]');
+const agree = form?.elements.agree;
+const sync = () => { btn.disabled = !agree.checked; };
+if (form) { agree.addEventListener("change", sync); sync(); }
+form?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  btn.disabled = true;
+  try {
+    // 헤더 없는 form 인코딩 POST라 프리플라이트 없이 응답(JSON)을 읽을 수 있음
+    const res = await fetch("https://script.google.com/macros/s/AKfycbxCUFmK9p5D5oM1kYmnoIeu7jBMFnvidi22-iRyC2DCmsxeaQfyeP5QKvkui26T9suIxw/exec", {
+      method: "POST",
+      body: new URLSearchParams(new FormData(form)),
+    });
+    const { status } = await res.json().catch(() => ({})); // 스크립트가 JSON을 안 주면 성공으로 간주
+    showPopup(status === "duplicate" ? "이미 알림을 신청한 이메일이에요." : "알림 신청이 완료되었어요!", true);
+    form.reset();
+  } catch {
+    showPopup("전송에 실패했어요. 잠시 후 다시 시도해주세요.", false);
+  }
+  sync();
+});
+
+document.querySelector(".notify-agree button")?.addEventListener("click", () => {
+  const d = document.getElementById("consent");
+  d.showModal();
+  d.scrollTop = 0; // showModal이 맨 아래 확인 버튼에 포커스를 줘서 아래로 스크롤되는 것 방지
+});

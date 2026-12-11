@@ -32,6 +32,7 @@ h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.2; margin: 0 0 1rem; }
 .logo img:first-child { height: 40px; }
 .btn-notify { display: inline-flex; align-items: center; gap: 10px; padding: .4rem 1.2rem; background: #fff; color: var(--color-main); border-radius: 99px; font-size: 15px; font-weight: var(--fw-bold); text-decoration: none; letter-spacing: -0.3px; }
 button.btn-notify { border: 0; cursor: pointer; font-family: inherit; }
+button.btn-notify:disabled { opacity: .5; cursor: not-allowed; }
 
 /* sections */
 .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - 64px); padding: 0 1rem 8vh; text-align: center; color: #fff; }
@@ -40,6 +41,7 @@ button.btn-notify { border: 0; cursor: pointer; font-family: inherit; }
 .hero h1 { font-size: 55px; margin: 0 0 30px; }
 .star1, .star2, .character1 { width: auto; }
 .star1 { position: absolute; right: 0; top: 8%; height: 460px; }
+.star1, .hero-deco { pointer-events: none; } /* 장식이 폼 클릭을 가로채지 않게 */
 .hero-deco { position: absolute; left: 0; bottom: 0; display: flex; align-items: flex-end; gap: 16px; }
 .star2 { height: 110px; margin-bottom: 30px; }
 .character1 { height: 340px; }
@@ -95,6 +97,10 @@ button.btn-notify { border: 0; cursor: pointer; font-family: inherit; }
 .notify-label, .notify-note { white-space: nowrap; }
 .notify-label { letter-spacing: -1px; font-size: 17px; font-weight: var(--fw-bold); }
 .notify-form input { height: 44px; margin: 12px 0 8px; padding: 0 1px; border: 0; border-radius: 8px; background: #fff; font: inherit; font-size: 18px; text-align: center; }
+.notify-agree { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 14px; letter-spacing: -1px; white-space: nowrap; }
+.notify-agree label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.notify-form .notify-agree input { width: 16px; height: 16px; margin: 0; padding: 0; accent-color: var(--color-main); }
+.notify-agree button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; cursor: pointer; }
 .notify-form input::placeholder { color: #767676; }
 .notify-form .notify-note { margin: 0; letter-spacing: -1px; font-size: 14px; }
 .hero-notify .btn-lg { justify-content: center; width: 180px; max-width: 100%; margin-top: 30px; }
@@ -276,3 +282,14 @@ button.btn-notify { border: 0; cursor: pointer; font-family: inherit; }
   .doc h1 { font-size: 26px; }
   .doc h2 { margin-top: 36px; font-size: 18px; }
 }
+
+/* 알림 신청 결과 팝업 */
+.popup { padding: 28px 32px 20px; border: 0; border-radius: 16px; text-align: center; }
+.popup::backdrop { background: rgba(0, 0, 0, .5); }
+.popup p { margin: 0 0 20px; font-size: 17px; font-weight: var(--fw-bold); letter-spacing: -1px; }
+.btn-popup { display: inline-flex; align-items: center; height: 40px; padding: 0 2rem; border: 0; border-radius: 99px; background: var(--color-main); color: #fff; font: inherit; font-size: 15px; font-weight: var(--fw-bold); cursor: pointer; }
+.consent { width: min(420px, 90vw); max-height: 80vh; text-align: left; letter-spacing: -.5px; }
+.consent h2 { margin: 0 0 12px; font-size: 18px; }
+.consent h3 { margin: 16px 0 4px; font-size: 15px; }
+.consent p { margin: 0; font-size: 14px; font-weight: var(--fw-regular); }
+.consent form { margin-top: 20px; text-align: center; }
