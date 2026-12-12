@@ -73,9 +73,11 @@ form?.addEventListener("submit", async (e) => {
     // HTTP 오류, JSON 아님(스크립트 오류 페이지), status가 error면 모두 실패 처리 → catch
     const { status } = await res.json();
     if (!res.ok || status === "error") throw new Error(status);
+    track("notify_submit", { result: status === "duplicate" ? "duplicate" : "success" });
     showPopup(status === "duplicate" ? "이미 알림을 신청한 이메일이에요." : "알림 신청이 완료되었어요!", true);
     form.reset();
   } catch {
+    track("notify_submit", { result: "fail" });
     showPopup("전송에 실패했어요. 잠시 후 다시 시도해주세요.", false);
   }
   sync();
