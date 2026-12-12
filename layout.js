@@ -4,7 +4,7 @@ const arrow = (src, size) => `<img src="img/${src}" alt="" width="${size}" heigh
 
 customElements.define("site-header", class extends HTMLElement {
   connectedCallback() {
-    const cta = location.pathname.endsWith("notify.html") ? "" // 알림 페이지엔 버튼 없음
+    const cta = /\/notify(\.html)?$/.test(location.pathname) ? "" // 알림 페이지엔 버튼 없음
       : `<a class="btn-notify" href="notify.html"><span><span class="pc-only">서비스 </span>출시 알림 받기</span>${arrow("arrow-m.svg", 27)}</a>`;
     this.innerHTML = `<header class="header">
       <a class="logo" href="index.html">
