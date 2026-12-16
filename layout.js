@@ -32,7 +32,7 @@ customElements.define("site-footer", class extends HTMLElement {
         <a>이메일수집거부</a>
       </nav>
       <p class="m-only f-tel">${contact}</p>
-      <a class="f-insta" href="#"><picture><source media="(max-width: 768px)" srcset="img/instagram-m.svg"><img src="img/instagram.png" alt="" width="82" height="82"></picture><span class="pc-only">Instagram</span></a>
+      <a class="f-insta" href="https://www.instagram.com/roomaround.kr" target="_blank" rel="noopener" aria-label="Instagram"><picture><source media="(max-width: 768px)" srcset="img/instagram-m.svg"><img src="img/instagram.png" alt="" width="82" height="82"></picture><span class="pc-only">Instagram</span></a>
     </footer>`;
   }
 });
